@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ===== Standalone views for project.pv.assignment ===== -->
+
+    <record id="view_pv_assignment_tree" model="ir.ui.view">
+        <field name="name">project.pv.assignment.tree</field>
+        <field name="model">project.pv.assignment</field>
+        <field name="arch" type="xml">
+            <tree string="PV Schedules">
+                <field name="project_id"/>
+                <field name="modele_id"/>
+                <field name="frequency"/>
+                <field name="next_run"/>
+                <field name="until_date" optional="hide"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pv_assignment_form" model="ir.ui.view">
+        <field name="name">project.pv.assignment.form</field>
+        <field name="model">project.pv.assignment</field>
+        <field name="arch" type="xml">
+            <form string="PV Schedule">
+                <sheet>
+                    <group>
+                        <group string="Assignment">
+                            <field name="project_id"/>
+                            <field name="modele_id"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="frequency"/>
+                            <field name="once_date" attrs="{'invisible': [('frequency', '!=', 'once')], 'required': [('frequency', '=', 'once')]}"/>
+                            <field name="until_date"/>
+                            <field name="weekday" attrs="{'invisible': ['|', ('frequency', '=', 'daily'), ('frequency', '=', 'once')], 'required': ['&amp;', ('frequency', '!=', 'daily'), ('frequency', '!=', 'once')]}"/>
+                            <field name="interval" attrs="{'invisible': [('frequency', '=', 'once')]}"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <separator string="Distribution list"/>
+                    <field name="recipient_ids" required="1">
+                        <tree>
+                            <field name="recipient_type" widget="select"/>
+                            <field name="display_name_recipient" string="Recipient" readonly="1"/>
+                        </tree>
+                        <form string="Recipient">
+                            <group>
+                                <field name="recipient_type" widget="select"/>
+                                <field name="user_id"
+                                       string="Recipient"
+                                       attrs="{'invisible': [('recipient_type', '!=', 'internal')], 'required': [('recipient_type', '=', 'internal')]}"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                                <field name="email"
+                                       string="Recipient"
+                                       attrs="{'invisible': [('recipient_type', '!=', 'external')], 'required': [('recipient_type', '=', 'external')]}"/>
+                            </group>
+                        </form>
+                    </field>
+                    <div class="text-muted" style="font-size:12px;margin-top:4px;">
+                        The validated PV report will be automatically sent to these recipients by email.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pv_assignment_search" model="ir.ui.view">
+        <field name="name">project.pv.assignment.search</field>
+        <field name="model">project.pv.assignment</field>
+        <field name="arch" type="xml">
+            <search string="PV Schedules">
+                <field name="project_id"/>
+                <field name="modele_id"/>
+                <field name="frequency"/>
+                <filter name="active_only" string="Active schedules" domain="[('active', '=', True)]"/>
+                <filter name="expiring_soon" string="Expiring within 30 days" domain="[('until_date', '!=', False), ('until_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="Weekly" name="weekly" domain="[('frequency', '=', 'weekly')]"/>
+                <filter string="Daily" name="daily" domain="[('frequency', '=', 'daily')]"/>
+                <filter string="Monthly" name="monthly" domain="[('frequency', '=', 'monthly')]"/>
+                <filter string="Once" name="once" domain="[('frequency', '=', 'once')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Frequency" name="group_frequency" context="{'group_by': 'frequency'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW: PV Schedules -->
+    <record id="view_pv_assignment_kanban" model="ir.ui.view">
+        <field name="name">project.pv.assignment.kanban</field>
+        <field name="model">project.pv.assignment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="project_id" quick_create="0" group_create="0" class="pvb-kanban">
+                <field name="project_id"/>
+                <field name="modele_id"/>
+                <field name="frequency"/>
+                <field name="next_run"/>
+                <field name="until_date"/>
+                <field name="active"/>
+                <field name="recipient_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click pvb-kanban-card">
+                            <!-- Left accent: green when active, gray when inactive -->
+                            <div t-attf-class="pvb-card-accent pvb-accent-#{record.active.raw_value ? 'active' : 'inactive'}"/>
+                            <div class="pvb-card-content">
+                                <!-- Template name as title -->
+                                <div class="pvb-card-title">
+                                    <field name="modele_id"/>
+                                </div>
+                                <!-- Frequency badge -->
+                                <div class="pvb-card-meta">
+                                    <i class="fa fa-refresh"/>
+                                    <span class="pvb-card-badge">
+                                        <field name="frequency"/>
+                                    </span>
+                                </div>
+                                <!-- Next run date -->
+                                <t t-if="record.next_run.raw_value">
+                                    <div class="pvb-card-meta">
+                                        <i class="fa fa-calendar-o"/>
+                                        Next: <field name="next_run"/>
+                                    </div>
+                                </t>
+                                <!-- Until date -->
+                                <t t-if="record.until_date.raw_value">
+                                    <div class="pvb-card-meta">
+                                        <i class="fa fa-stop-circle-o"/>
+                                        Until: <field name="until_date"/>
+                                    </div>
+                                </t>
+                                <!-- Footer: recipient count left, active toggle right -->
+                                <div class="pvb-card-footer">
+                                    <span class="pvb-card-date">
+                                        <i class="fa fa-users"/>
+                                        <t t-esc="record.recipient_count.raw_value"/> recipient(s)
+                                    </span>
+                                    <field name="active" widget="boolean_toggle" nolabel="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Standalone action for the top menu -->
+    <record id="action_pv_assignment_all" model="ir.actions.act_window">
+        <field name="name">PV Schedules</field>
+        <field name="res_model">project.pv.assignment</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_id" ref="view_pv_assignment_kanban"/>
+        <field name="search_view_id" ref="view_pv_assignment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No PV schedules found.</p>
+            <p>Assign PV templates and define their reminder frequency here. Add at least one distribution list recipient.</p>
+        </field>
+    </record>
+
+    <!-- ===== Project form extensions ===== -->
+
+    <!-- Extension from pv_project_pv: PV Schedules smart button + tab -->
+    <record id="view_project_form_inherit_pv_assign" model="ir.ui.view">
+        <field name="name">project.project.form.pv.assign</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_pv_assignments" type="object" class="oe_stat_button" icon="fa-calendar">
+                    <field name="pv_assignment_count" widget="statinfo" string="PV Schedules"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='settings']" position="after">
+                <page string="PV Schedules" name="pv_schedules">
+                    <field name="pv_assignment_ids">
+                        <tree editable="bottom">
+                            <field name="modele_id"/>
+                            <field name="frequency"/>
+                            <field name="next_run" readonly="1"/>
+                            <field name="until_date" optional="hide"/>
+                            <field name="recipient_count" string="Recipients" optional="hide"/>
+                            <field name="active"/>
+                        </tree>
+                        <form>
+                            <group>
+                                <group string="Assignment">
+                                    <field name="modele_id"/>
+                                </group>
+                                <group string="Schedule">
+                                    <field name="frequency"/>
+                                    <field name="once_date" attrs="{'invisible': [('frequency', '!=', 'once')], 'required': [('frequency', '=', 'once')]}"/>
+                                    <field name="weekday" attrs="{'invisible': ['|', ('frequency', '=', 'daily'), ('frequency', '=', 'once')], 'required': ['&amp;', ('frequency', '!=', 'daily'), ('frequency', '!=', 'once')]}"/>
+                                    <field name="interval" attrs="{'invisible': [('frequency', '=', 'once')]}"/>
+                                    <field name="active"/>
+                                </group>
+                            </group>
+                            <separator string="Distribution list"/>
+                            <field name="recipient_ids" required="1">
+                                <tree>
+                                    <field name="recipient_type" widget="select"/>
+                                    <field name="display_name_recipient" string="Recipient" readonly="1"/>
+                                </tree>
+                                <form string="Recipient">
+                                    <group>
+                                        <field name="recipient_type" widget="select"/>
+                                        <field name="user_id"
+                                               string="Recipient"
+                                               attrs="{'invisible': [('recipient_type', '!=', 'internal')], 'required': [('recipient_type', '=', 'internal')]}"
+                                               options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="email"
+                                               string="Recipient"
+                                               attrs="{'invisible': [('recipient_type', '!=', 'external')], 'required': [('recipient_type', '=', 'external')]}"/>
+                                    </group>
+                                </form>
+                            </field>
+                            <div class="text-muted" style="font-size:12px;margin-top:4px;">
+                                The validated PV report will be automatically sent to these recipients by email.
+                            </div>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extension from project_meeting: Meetings &amp; Actions smart buttons -->
+    <record id="view_project_form_inherit_meeting" model="ir.ui.view">
+        <field name="name">project.project.form.meeting</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_meetings" type="object" class="oe_stat_button" icon="fa-users">
+                    <field name="meeting_count" widget="statinfo" string="Meetings"/>
+                </button>
+                <button name="action_view_meeting_actions" type="object" class="oe_stat_button" icon="fa-tasks">
+                    <field name="meeting_action_count" widget="statinfo" string="Actions"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extension from project_progress: Progress Reports smart button -->
+    <record id="view_project_form_inherit_progress" model="ir.ui.view">
+        <field name="name">project.project.form.progress</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_progress_reports" type="object" class="oe_stat_button" icon="fa-line-chart">
+                    <field name="progress_report_count" widget="statinfo" string="Reports"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===== Project kanban extension ===== -->
+
+    <!-- Add "PV Schedules" link to the project kanban card three-dot dropdown -->
+    <record id="view_project_kanban_inherit_pv_schedules" model="ir.ui.view">
+        <field name="name">project.project.kanban.pv.schedules</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="/kanban" position="inside">
+                <field name="pv_assignment_count"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_kanban_manage_view')]" position="inside">
+                <div role="menuitem">
+                    <a name="action_view_pv_assignments" type="object">
+                        PV Schedules
+                        <span t-if="record.pv_assignment_count.raw_value &gt; 0"
+                              class="badge rounded-pill ms-1"
+                              t-esc="record.pv_assignment_count.raw_value"/>
+                    </a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===== PV form chatter extension ===== -->
+
+    <!-- Add chatter to pv.pv form so activities/notifications are visible -->
+    <record id="view_pv_pv_form_inherit_chatter" model="ir.ui.view">
+        <field name="name">pv.pv.form.chatter</field>
+        <field name="model">pv.pv</field>
+        <field name="inherit_id" ref="pv_bundle.view_pv_pv_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===== Menu items ===== -->
+
+    <!-- Menu item under the Project app -->
+    <menuitem id="menu_pv_schedules"
+              name="PV Schedules"
+              parent="project.menu_main_pm"
+              action="action_pv_assignment_all"
+              sequence="25"
+              groups="pv_bundle.group_pv_employee"/>
+
+</odoo>

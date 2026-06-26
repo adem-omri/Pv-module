@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pv_validation_workflow_form" model="ir.ui.view">
+        <field name="name">pv.validation.workflow.form</field>
+        <field name="model">pv.validation.workflow</field>
+        <field name="arch" type="xml">
+            <form string="Validation Workflow">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <field name="step_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="validator_type"/>
+                            <field name="validator_user_id"
+                                   attrs="{'invisible': [('validator_type', '!=', 'other')],
+                                           'required': [('validator_type', '=', 'other')]}"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                            <field name="is_final_step"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pv_validation_workflow_tree" model="ir.ui.view">
+        <field name="name">pv.validation.workflow.tree</field>
+        <field name="model">pv.validation.workflow</field>
+        <field name="arch" type="xml">
+            <tree string="Validation Workflows" decoration-muted="not active">
+                <field name="name"/>
+                <field name="step_count" string="Steps"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_pv_validation_workflow_search" model="ir.ui.view">
+        <field name="name">pv.validation.workflow.search</field>
+        <field name="model">pv.validation.workflow</field>
+        <field name="arch" type="xml">
+            <search string="Search Validation Workflows">
+                <field name="name"/>
+                <filter string="Active only" name="active_only" domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pv_validation_workflow" model="ir.actions.act_window">
+        <field name="name">Validation Workflows</field>
+        <field name="res_model">pv.validation.workflow</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_pv_validation_workflow_search"/>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <menuitem id="menu_pv_validation_workflow"
+              name="Validation Workflows"
+              parent="menu_pv_configuration"
+              action="action_pv_validation_workflow"
+              sequence="20"
+              groups="pv_bundle.group_pv_manager"/>
+
+</odoo>

@@ -1,0 +1,39 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pv_pv_employee,pv.pv employee,model_pv_pv,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_pv_champ_employee,pv.pv.champ employee,model_pv_pv_champ,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_pv_champ_row_employee,pv.pv.champ.row employee,model_pv_pv_champ_row,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_pv_champ_row_value_employee,pv.pv.champ.row.value employee,model_pv_pv_champ_row_value,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_pv_validation_line_employee,pv.pv.validation.line employee,model_pv_pv_validation_line,pv_bundle.group_pv_employee,1,1,1,1
+access_project_meeting_employee,project.meeting employee read,model_project_meeting,pv_bundle.group_pv_employee,1,0,0,0
+access_project_meeting_action_employee,project.meeting.action employee read,model_project_meeting_action,pv_bundle.group_pv_employee,1,0,0,0
+access_project_progress_report_employee,project.progress.report employee,model_project_progress_report,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_edit_value_wizard_employee,pv.edit.value.wizard employee,model_pv_edit_value_wizard,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_edit_row_value_wizard_employee,pv.edit.row.value.wizard employee,model_pv_edit_row_value_wizard,pv_bundle.group_pv_employee,1,1,1,1
+access_pv_modele_employee,pv.modele employee read,model_pv_modele,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_modele_champ_employee,pv.modele.champ employee read,model_pv_modele_champ,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_modele_subfield_employee,pv.modele.subfield employee read,model_pv_modele_subfield,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_modele_selection_option_employee,pv.modele.selection.option employee read,model_pv_modele_selection_option,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_validation_workflow_employee,pv.validation.workflow employee read,model_pv_validation_workflow,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_validation_step_employee,pv.validation.step employee read,model_pv_validation_step,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_report_type_employee,pv.report.type employee read,model_pv_report_type,pv_bundle.group_pv_employee,1,0,0,0
+access_project_pv_assignment_employee,project.pv.assignment employee read,model_project_pv_assignment,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_assignment_recipient_employee,pv.assignment.recipient employee read,model_pv_assignment_recipient,pv_bundle.group_pv_employee,1,0,0,0
+access_pv_pv_manager,pv.pv manager,model_pv_pv,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_pv_champ_manager,pv.pv.champ manager,model_pv_pv_champ,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_pv_champ_row_manager,pv.pv.champ.row manager,model_pv_pv_champ_row,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_pv_champ_row_value_manager,pv.pv.champ.row.value manager,model_pv_pv_champ_row_value,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_pv_validation_line_manager,pv.pv.validation.line manager,model_pv_pv_validation_line,pv_bundle.group_pv_manager,1,1,1,1
+access_project_meeting_manager,project.meeting manager,model_project_meeting,pv_bundle.group_pv_manager,1,1,1,1
+access_project_meeting_action_manager,project.meeting.action manager,model_project_meeting_action,pv_bundle.group_pv_manager,1,1,1,1
+access_project_progress_report_manager,project.progress.report manager,model_project_progress_report,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_edit_value_wizard_manager,pv.edit.value.wizard manager,model_pv_edit_value_wizard,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_edit_row_value_wizard_manager,pv.edit.row.value.wizard manager,model_pv_edit_row_value_wizard,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_modele_manager,pv.modele manager,model_pv_modele,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_modele_champ_manager,pv.modele.champ manager,model_pv_modele_champ,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_modele_subfield_manager,pv.modele.subfield manager,model_pv_modele_subfield,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_modele_selection_option_manager,pv.modele.selection.option manager,model_pv_modele_selection_option,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_validation_workflow_manager,pv.validation.workflow manager,model_pv_validation_workflow,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_validation_step_manager,pv.validation.step manager,model_pv_validation_step,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_report_type_manager,pv.report.type manager,model_pv_report_type,pv_bundle.group_pv_manager,1,1,1,1
+access_project_pv_assignment_manager,project.pv.assignment manager,model_project_pv_assignment,pv_bundle.group_pv_manager,1,1,1,1
+access_pv_assignment_recipient_manager,pv.assignment.recipient manager,model_pv_assignment_recipient,pv_bundle.group_pv_manager,1,1,1,1

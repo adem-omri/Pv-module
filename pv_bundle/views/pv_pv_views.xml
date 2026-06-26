@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FORM VIEW: PV Instance -->
+    <record id="view_pv_pv_form" model="ir.ui.view">
+        <field name="name">pv.pv.form</field>
+        <field name="model">pv.pv</field>
+        <field name="arch" type="xml">
+            <form string="PV Instance">
+                <header>
+                    <button name="action_approve_current_step" string="Approve this step" type="object" icon="fa-check" class="btn-primary" attrs="{'invisible': [('can_approve', '=', False)]}"/>
+                    <button name="action_refuse_current_step" string="Refuse this step" type="object" icon="fa-times" class="btn-secondary" attrs="{'invisible': [('can_approve', '=', False)]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_validation,validated,canceled" clickable="0"/>
+                    <field name="can_approve" invisible="1"/>
+                    <field name="current_validation_line_id" attrs="{'invisible': [('state', '!=', 'in_validation')]}" readonly="1" string="Current validation step"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning o_form_editable" role="alert" attrs="{'invisible': [('id', '!=', False)]}">
+                        <span class="fa fa-exclamation-triangle me-1"/>
+                        Please fill in the PV template and date, then <strong>save</strong> the form before filling in the fields below.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="PV name (leave blank to auto-generate)"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="modele_id" attrs="{'readonly': [('id', '!=', False)]}"/>
+                            <field name="project_id" readonly="1" attrs="{'invisible': [('project_id', '=', False)]}"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="responsible_id" readonly="1" attrs="{'invisible': [('responsible_id', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <notebook attrs="{'invisible': [('modele_id', '=', False)]}">
+                        <page string="Dynamic Fields" name="dynamic_fields">
+                            <field name="champ_ids" context="{'default_pv_id': active_id}">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="is_visible" invisible="1"/>
+                                    <field name="type_champ" invisible="1" force_save="1"/>
+                                    <field name="required" invisible="1"/>
+                                    <field name="modele_champ_id" invisible="1" force_save="1"/>
+                                    <field name="name" readonly="1" force_save="1"/>
+                                    <field name="valeur_display" widget="html" readonly="1"/>
+                                    <field name="carry_over" string="Carry over" widget="boolean_toggle"/>
+                                    <field name="carry_over_target_modele_champ_id" string="Carry to" attrs="{'readonly': [('carry_over', '=', False)]}" domain="[('modele_id', '=', parent.modele_id), ('type_champ', '=', type_champ)]" options="{'no_create': True, 'no_open': True}"/>
+                                    <button name="action_edit_value" type="object" icon="fa-pencil" attrs="{'invisible': ['|', ('type_champ', '=', 'complex'), ('parent.id', '=', False)]}"/>
+                                    <button name="action_open_complex" string="Manage Rows" type="object" icon="fa-list" attrs="{'invisible': ['|','|', ('is_visible', '=', False), ('type_champ', '!=', 'complex'), ('parent.id', '=', False)]}"/>
+                                </tree>
+                            </field>
+                            <div attrs="{'invisible': [('validation_line_ids', '=', [])]}">
+                                <separator string="Validation steps"/>
+                                <field name="validation_line_ids" readonly="1">
+                                    <tree decoration-success="status == 'approved'" decoration-info="status == 'active'" decoration-muted="status == 'pending'" decoration-danger="status == 'refused'">
+                                        <field name="sequence" string="#"/>
+                                        <field name="name" string="Step"/>
+                                        <field name="validator_user_id" string="Validator"/>
+                                        <field name="status" string="Status" widget="badge"/>
+                                        <field name="activated_date" string="Activated"/>
+                                        <field name="approved_date" string="Approved"/>
+                                        <field name="approved_by" string="Approved by"/>
+                                    </tree>
+                                </field>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW: PV Instance (grouped by state) -->
+    <record id="view_pv_pv_kanban" model="ir.ui.view">
+        <field name="name">pv.pv.kanban</field>
+        <field name="model">pv.pv</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="0" class="pvb-kanban">
+                <field name="name"/>
+                <field name="modele_id"/>
+                <field name="project_id"/>
+                <field name="date"/>
+                <field name="state"/>
+                <field name="responsible_id"/>
+                <field name="report_type_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click pvb-kanban-card">
+                            <div t-attf-class="pvb-card-accent pvb-accent-#{record.state.raw_value == 'validated' ? 'validated' : record.state.raw_value == 'in_validation' ? 'in-validation' : record.state.raw_value == 'canceled' ? 'canceled' : 'draft'}"/>
+                            <div class="pvb-card-content">
+                                <div class="pvb-card-title"><field name="name"/></div>
+                                <div class="pvb-card-meta">
+                                    <i class="fa fa-file-text-o"/>
+                                    <field name="modele_id"/>
+                                </div>
+                                <t t-if="record.project_id.raw_value">
+                                    <div class="pvb-card-meta">
+                                        <i class="fa fa-folder-o"/>
+                                        <field name="project_id"/>
+                                    </div>
+                                </t>
+                                <div class="pvb-card-footer">
+                                    <span class="pvb-card-date">
+                                        <i class="fa fa-calendar-o"/>
+                                        <field name="date"/>
+                                    </span>
+                                    <t t-if="record.responsible_id.raw_value">
+                                        <img t-att-src="kanban_image('res.users', 'image_128', record.responsible_id.raw_value)" t-att-title="record.responsible_id.value" class="pvb-user-avatar"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- TREE VIEW: PV Instance -->
+    <record id="view_pv_pv_tree" model="ir.ui.view">
+        <field name="name">pv.pv.tree</field>
+        <field name="model">pv.pv</field>
+        <field name="arch" type="xml">
+            <tree string="Instances PV" decoration-success="state == 'validated'" decoration-info="state == 'in_validation'" decoration-muted="state == 'draft'" decoration-danger="state == 'canceled'">
+                <field name="name"/>
+                <field name="modele_id"/>
+                <field name="report_type_id" optional="hide"/>
+                <field name="project_id" optional="hide"/>
+                <field name="responsible_id" optional="hide"/>
+                <field name="date"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW: PV Instance -->
+    <record id="view_pv_pv_search" model="ir.ui.view">
+        <field name="name">pv.pv.search</field>
+        <field name="model">pv.pv</field>
+        <field name="arch" type="xml">
+            <search string="Search PV">
+                <field name="name"/>
+                <field name="modele_id"/>
+                <field name="report_type_id"/>
+                <field name="date"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="in_validation" string="In validation" domain="[('state', '=', 'in_validation')]"/>
+                <filter name="validated" string="Validated" domain="[('state', '=', 'validated')]"/>
+                <filter name="canceled" string="Canceled" domain="[('state', '=', 'canceled')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_report_type_id" string="Report type" context="{'group_by': 'report_type_id'}"/>
+                    <filter name="group_by_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_modele" string="Template" context="{'group_by': 'modele_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION: PV Instance -->
+    <record id="action_pv_pv" model="ir.actions.act_window">
+        <field name="name">PV Instances</field>
+        <field name="res_model">pv.pv</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_pv_pv_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No PV instances found.</p>
+            <p>Create a PV instance by selecting a template and date, then fill in the dynamic fields.</p>
+        </field>
+    </record>
+
+    <!-- MENU ITEM -->
+    <menuitem id="menu_pv_pv" name="PV Instances" parent="menu_pv_root" action="action_pv_pv" sequence="5" groups="pv_bundle.group_pv_employee"/>
+
+</odoo>

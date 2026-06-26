@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FORM VIEW: PV Modele -->
+    <record id="view_pv_modele_form" model="ir.ui.view">
+        <field name="name">pv.modele.form</field>
+        <field name="model">pv.modele</field>
+        <field name="arch" type="xml">
+            <form string="PV Template">
+                <sheet>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('active', '=', True)]}">
+                        This template is archived. Reactivate it to edit.
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Template name..." attrs="{'readonly': [('active', '=', False)]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="report_type_id"/>
+                        <field name="active" widget="boolean_toggle"/>
+                        <field name="validation_workflow_id"
+                               options="{'no_create': True}"
+                               string="Validation workflow"/>
+                    </group>
+                    <notebook>
+                        <page string="Field Definitions" name="fields_def">
+                            <field name="champ_ids" attrs="{'readonly': [('active', '=', False)]}">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="type_champ"/>
+                                    <field name="required"/>
+                                </tree>
+                                <form>
+                                    <group>
+                                        <field name="modele_id" invisible="1"/>
+                                        <field name="name"/>
+                                        <field name="type_champ"/>
+                                        <field name="required"/>
+                                        <field name="sequence"/>
+                                    </group>
+                                    <notebook attrs="{'invisible': [('type_champ', '!=', 'complex')]}">
+                                        <page string="Sub-fields">
+                                            <field name="subfield_ids">
+                                                <tree editable="bottom">
+                                                    <field name="sequence" widget="handle"/>
+                                                    <field name="name"/>
+                                                    <field name="type_champ"/>
+                                                    <field name="required"/>
+                                                </tree>
+                                            </field>
+                                        </page>
+                                    </notebook>
+                                    <notebook attrs="{'invisible': [('type_champ', '!=', 'selection')]}">
+                                        <page string="Options">
+                                            <field name="option_ids">
+                                                <tree editable="bottom">
+                                                    <field name="sequence" widget="handle"/>
+                                                    <field name="value"/>
+                                                </tree>
+                                            </field>
+                                        </page>
+                                    </notebook>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW: PV Modele — grouped by report type, accent by active status -->
+    <record id="view_pv_modele_kanban" model="ir.ui.view">
+        <field name="name">pv.modele.kanban</field>
+        <field name="model">pv.modele</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="report_type_id" quick_create="0" group_create="0" class="pvb-kanban">
+                <field name="name"/>
+                <field name="report_type_id"/>
+                <field name="active"/>
+                <field name="validation_workflow_id"/>
+                <field name="champ_ids"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click pvb-kanban-card">
+                            <!-- Green accent when active, gray when archived -->
+                            <div t-attf-class="pvb-card-accent pvb-accent-#{record.active.raw_value ? 'active' : 'inactive'}"/>
+                            <div class="pvb-card-content">
+                                <div class="pvb-card-title">
+                                    <field name="name"/>
+                                </div>
+                                <t t-if="record.report_type_id.raw_value">
+                                    <div class="pvb-card-meta">
+                                        <i class="fa fa-tag"/>
+                                        <field name="report_type_id"/>
+                                    </div>
+                                </t>
+                                <t t-if="record.validation_workflow_id.raw_value">
+                                    <div class="pvb-card-meta">
+                                        <i class="fa fa-check-circle-o"/>
+                                        <field name="validation_workflow_id"/>
+                                    </div>
+                                </t>
+                                <div class="pvb-card-footer">
+                                    <span class="pvb-card-date">
+                                        <i t-att-class="'fa ' + (record.active.raw_value ? 'fa-toggle-on text-success' : 'fa-toggle-off text-muted')"/>
+                                        <t t-esc="record.active.raw_value ? 'Active' : 'Archived'"/>
+                                    </span>
+                                    <field name="active" widget="boolean_toggle" nolabel="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- TREE VIEW: PV Modele -->
+    <record id="view_pv_modele_tree" model="ir.ui.view">
+        <field name="name">pv.modele.tree</field>
+        <field name="model">pv.modele</field>
+        <field name="arch" type="xml">
+            <tree string="PV Templates"
+                  decoration-muted="not active"
+                  decoration-success="active and report_type_id != False"
+                  decoration-info="active and not report_type_id">
+                <field name="report_type_color" invisible="1"/>
+                <field name="name"/>
+                <field name="report_type_id" optional="show"/>
+                <field name="validation_workflow_id" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW: PV Modele -->
+    <record id="view_pv_modele_search" model="ir.ui.view">
+        <field name="name">pv.modele.search</field>
+        <field name="model">pv.modele</field>
+        <field name="arch" type="xml">
+            <search string="Search PV Templates">
+                <field name="name"/>
+                <field name="report_type_id"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Report type" name="group_report_type" context="{'group_by': 'report_type_id'}"/>
+                    <filter string="Workflow" name="group_workflow" context="{'group_by': 'validation_workflow_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION: PV Modele -->
+    <record id="action_pv_modele" model="ir.actions.act_window">
+        <field name="name">PV Templates</field>
+        <field name="res_model">pv.modele</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_id" ref="view_pv_modele_kanban"/>
+        <field name="search_view_id" ref="view_pv_modele_search"/>
+        <field name="context">{"active_test": False, "search_default_active": 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No PV templates found.</p>
+            <p>Create a template to define the fields that will appear in each PV instance.</p>
+        </field>
+    </record>
+
+    <!-- MENUS -->
+    <menuitem id="menu_pv_root" name="Dynamic PV" sequence="10" groups="pv_bundle.group_pv_employee"/>
+    <menuitem id="menu_pv_configuration" name="Configuration" parent="menu_pv_root" sequence="100" groups="pv_bundle.group_pv_manager"/>
+    <menuitem id="menu_pv_modele" name="PV Templates" parent="menu_pv_configuration" action="action_pv_modele" sequence="10" groups="pv_bundle.group_pv_manager"/>
+
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- FORM VIEW: Complex Field Management (opened by Manage Rows button) -->
+    <record id="view_pv_champ_complex_form" model="ir.ui.view">
+        <field name="name">pv.pv.champ.complex.form</field>
+        <field name="model">pv.pv.champ</field>
+        <field name="arch" type="xml">
+            <form string="Manage Rows">
+                <sheet>
+                    <group>
+                        <field name="name" readonly="1" string="Field"/>
+                    </group>
+                    <div class="oe_button_box mb-2">
+                        <button name="action_create_row" type="object"
+                                string="Add a Row" class="btn-primary" icon="fa-plus"/>
+                    </div>
+                    <field name="row_ids" context="{'default_champ_id': active_id}">
+                        <tree create="0">
+                            <field name="sequence" widget="handle"/>
+                            <field name="values_display" readonly="1" string="Values"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- FORM VIEW: Single Row (shows subfield values to fill in) -->
+    <record id="view_pv_champ_row_form" model="ir.ui.view">
+        <field name="name">pv.pv.champ.row.form</field>
+        <field name="model">pv.pv.champ.row</field>
+        <field name="arch" type="xml">
+            <form string="Create Rows">
+                <field name="champ_id" invisible="1"/>
+                <field name="sequence" invisible="1"/>
+                <field name="value_ids">
+                    <tree create="0" delete="0" edit="0">
+                        <field name="subfield_id" readonly="1" string="Template sub-field"/>
+                        <field name="type_champ" invisible="1"/>
+                        <field name="value_input" readonly="1" string="Value"/>
+                        <button name="action_edit_value" type="object"
+                                icon="fa-pencil" title="Edit value"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Close" name="action_back_to_manage" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

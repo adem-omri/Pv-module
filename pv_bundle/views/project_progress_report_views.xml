@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form View -->
+    <record id="view_project_progress_report_form" model="ir.ui.view">
+        <field name="name">project.progress.report.form</field>
+        <field name="model">project.progress.report</field>
+        <field name="arch" type="xml">
+            <form string="Progress Report">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Report title"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="report_type_id"/>
+                            <field name="author_id"/>
+                        </group>
+                        <group>
+                            <field name="report_date"/>
+                        </group>
+                    </group>
+                    <div class="d-flex align-items-center gap-2 px-2 mb-3">
+                        <span class="o_form_label" style="min-width:110px">Progress</span>
+                        <field name="progress_percent" widget="progressbar" nolabel="1"
+                               options='{"editable": true}' class="flex-grow-1"/>
+                        <i class="fa fa-pencil text-muted ms-1" title="Click the number to edit"/>
+                    </div>
+                    <group>
+                        <field name="blockers" placeholder="Blockers encountered..."/>
+                    </group>
+                    <group>
+                        <field name="next_steps" placeholder="Planned next steps..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_project_progress_report_tree" model="ir.ui.view">
+        <field name="name">project.progress.report.tree</field>
+        <field name="model">project.progress.report</field>
+        <field name="arch" type="xml">
+            <tree string="Progress Reports">
+                <field name="name_cell_html" widget="html" string="Name"/>
+                <field name="project_cell_html" widget="html" string="Project"/>
+                <field name="report_type_cell_html" widget="html" string="Report type"/>
+                <field name="author_cell_html" widget="html" string="Author"/>
+                <field name="report_date_cell_html" widget="html" string="Report Date"/>
+                <field name="progress_percent" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Kanban View — grouped by project, accent by progress level, author avatar -->
+    <record id="view_project_progress_report_kanban" model="ir.ui.view">
+        <field name="name">project.progress.report.kanban</field>
+        <field name="model">project.progress.report</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="project_id" quick_create="0" group_create="0" class="pvb-kanban">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="report_date"/>
+                <field name="progress_percent"/>
+                <field name="author_id"/>
+                <field name="report_type_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click pvb-kanban-card">
+                            <!-- Accent: green >= 80%, orange >= 40%, gray < 40% -->
+                            <div t-attf-class="pvb-card-accent pvb-accent-#{record.progress_percent.raw_value >= 80 ? 'high' : record.progress_percent.raw_value >= 40 ? 'mid' : 'low'}"/>
+                            <div class="pvb-card-content">
+                                <div class="pvb-card-title">
+                                    <field name="name"/>
+                                </div>
+                                <div class="pvb-card-meta">
+                                    <i class="fa fa-folder-o"/>
+                                    <field name="project_id"/>
+                                </div>
+                                <t t-if="record.report_type_id.raw_value">
+                                    <div class="pvb-card-meta">
+                                        <i class="fa fa-tag"/>
+                                        <field name="report_type_id"/>
+                                    </div>
+                                </t>
+                                <!-- Inline progress bar -->
+                                <div class="mt-2">
+                                    <field name="progress_percent" widget="progressbar" options='{"editable": false}'/>
+                                </div>
+                                <!-- Footer: date left, author avatar right -->
+                                <div class="pvb-card-footer">
+                                    <span class="pvb-card-date">
+                                        <i class="fa fa-calendar-o"/>
+                                        <field name="report_date"/>
+                                    </span>
+                                    <t t-if="record.author_id.raw_value">
+                                        <img t-att-src="kanban_image('res.users', 'image_128', record.author_id.raw_value)" t-att-title="record.author_id.value" class="pvb-user-avatar"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_project_progress_report_search" model="ir.ui.view">
+        <field name="name">project.progress.report.search</field>
+        <field name="model">project.progress.report</field>
+        <field name="arch" type="xml">
+            <search string="Progress Reports">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="report_type_id"/>
+                <field name="author_id"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Report type" name="group_type" context="{'group_by': 'report_type_id'}"/>
+                    <filter string="Author" name="group_author" context="{'group_by': 'author_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'report_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Graph View -->
+    <record id="view_project_progress_report_graph" model="ir.ui.view">
+        <field name="name">project.progress.report.graph</field>
+        <field name="model">project.progress.report</field>
+        <field name="arch" type="xml">
+            <graph string="Progress by project" type="bar">
+                <field name="project_id"/>
+                <field name="progress_percent" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_project_progress_report" model="ir.actions.act_window">
+        <field name="name">Progress Reports</field>
+        <field name="res_model">project.progress.report</field>
+        <field name="view_mode">kanban,tree,form,graph</field>
+    </record>
+
+    <!-- Menu under Projects -->
+    <menuitem id="menu_project_progress_report"
+              name="Progress Reports"
+              parent="project.menu_main_pm"
+              action="action_project_progress_report"
+              sequence="35"
+              groups="pv_bundle.group_pv_employee"/>
+
+</odoo>

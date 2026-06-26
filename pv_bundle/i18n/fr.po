@@ -1,0 +1,1901 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-01 00:00+0000\n"
+"PO-Revision-Date: 2026-04-01 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "#"
+msgstr "#"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "'PV - %s' % (object.name)"
+msgstr "'PV - %s' % (object.name)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "<i class=\"fa fa-pencil text-muted ms-1\" title=\"Click the number to edit\"/>"
+msgstr ""
+"<i class=\"fa fa-pencil text-muted ms-1\" title=\"Cliquer sur le nombre pour"
+" modifier\"/>"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid ""
+"<span class=\"fa fa-exclamation-triangle me-1\"/>\n"
+"                        Please fill in the PV template and date, then <strong>save</strong> the form before filling in the fields below."
+msgstr ""
+"<span class=\"fa fa-exclamation-triangle me-1\"/>\n"
+"                        Veuillez renseigner le modèle PV et la date, puis <strong>enregistrer</strong> le formulaire avant de remplir les champs ci-dessous."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "<span class=\"o_form_label\" style=\"min-width:110px\">Progress</span>"
+msgstr "<span class=\"o_form_label\" style=\"min-width:110px\">Avancement</span>"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "<span class=\"pv-empty\">—</span>"
+msgstr "<span class=\"pv-empty\">—</span>"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "A new PV has been generated and assigned to you. Please fill it in."
+msgstr ""
+"Un nouveau PV a été généré et vous a été assigné. Veuillez le remplir."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_validation_step.py:0
+msgid "A workflow can only have one final step."
+msgstr "Un workflow ne peut avoir qu'une seule étape finale."
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_form
+msgid "Action"
+msgstr "Action"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Action Needed"
+msgstr "Action nécessaire"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Action count"
+msgstr "Nombre d'actions"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting__action_ids
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_meeting
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_tree
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_form
+msgid "Actions"
+msgstr "Actes"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_pivot
+msgid "Actions by status and project"
+msgstr "Actions par statut et projet"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Activated"
+msgstr "Activé"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__activated_date
+msgid "Activated on"
+msgstr "Activé le"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele__active
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_search
+msgid "Active"
+msgstr "Actif"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_validation_workflow_search
+msgid "Active only"
+msgstr "Actifs uniquement"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Active schedules"
+msgstr "Planifications actives"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__until_date
+msgid "Active until"
+msgstr "Actif jusqu'au"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Activities"
+msgstr "Activités"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Activity Exception Decoration"
+msgstr "Activité Exception Décoration"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Activity State"
+msgstr "État d'activité"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Activity Type Icon"
+msgstr "Icône de type d'activité"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_complex_form
+msgid "Add a Row"
+msgstr "Ajouter une ligne"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Approve this step"
+msgstr "Approuver cette étape"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv_validation_line__status__approved
+msgid "Approved"
+msgstr "Approuvé"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__approved_by
+msgid "Approved by"
+msgstr "Approuvé par"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__approved_date
+msgid "Approved on"
+msgstr "Approuvé le"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_search
+msgid "Archived"
+msgstr "Archivé"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid ""
+"Assign PV templates and define their reminder frequency here. Add at least "
+"one distribution list recipient."
+msgstr ""
+"Attribuez des modèles PV et définissez ici leur fréquence de rappel. Ajoutez"
+" au moins un destinataire dans la liste de diffusion."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Assign PV templates to users and define their reminder frequency here."
+msgstr ""
+"Attribuez des modèles PV aux utilisateurs et définissez ici leur fréquence "
+"de rappel."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting_action__assigned_user_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+msgid "Assigned to"
+msgstr "Attribué à"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__validator_user_id
+msgid "Assigned validator"
+msgstr "Validateur assigné"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_assignment_recipient__assignment_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_pv_assign
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_form
+msgid "Assignment"
+msgstr "Affectation"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__assignment_only
+msgid "Assignment Only"
+msgstr "Affectation uniquement"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__author_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_tree
+msgid "Author"
+msgstr "Auteur"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__author_cell_html
+msgid "Author Colored"
+msgstr "Auteur (couleur)"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__available_report_type_ids
+msgid "Available Report Types"
+msgstr "Types de rapport disponibles"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv_validation_line__status__active
+msgid "Awaiting approval"
+msgstr "En cours de validation"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__blockers
+msgid "Blockers"
+msgstr "Bloqueurs"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_form
+msgid "Blockers encountered..."
+msgstr "Bloqueurs rencontrés..."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Boolean"
+msgstr "Booléen"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_boolean
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_boolean
+msgid "Boolean Value"
+msgstr "Valeur booléenne"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__can_approve
+msgid "Can approve"
+msgstr "Peut approuver"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_row_value_wizard_form
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_value_wizard_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Carry over"
+msgstr "Reporter"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__carry_over_target_modele_champ_id
+msgid "Carry over target"
+msgstr "Cible du report"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__carry_over
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__carry_over
+msgid "Carry over to next PV"
+msgstr "Reporter vers le prochain PV"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Carry to"
+msgstr "Reporter vers"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Champ"
+msgstr "Champ"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_char
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_char
+msgid "Char Value"
+msgstr "Valeur des caractères"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Close"
+msgstr "Fermer"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_report_type__color
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_report_type_form
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_report_type_tree
+msgid "Color"
+msgstr "Couleur"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Complex"
+msgstr "Complexe"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__condition_value
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__condition_value
+msgid "Condition Value"
+msgstr "Valeur de l'état"
+
+#. module: pv_bundle
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_configuration
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_row_form
+msgid "Create Rows"
+msgstr "Créer des lignes"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__current_validation_line_id
+msgid "Current step"
+msgstr "Étape courante"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Current validation step"
+msgstr "Étape de validation courante"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_pv_assignment__frequency__daily
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Daily"
+msgstr "Tous les jours"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Data Entry Error: The value '%(value)s' is not a valid %(type)s."
+msgstr ""
+"Erreur de saisie : la valeur '%(value)s' n'est pas un(e) %(type)s valide."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Database name"
+msgstr "Nom de la base de données"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__date
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_search
+msgid "Date"
+msgstr "Date"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__report_date_cell_html
+msgid "Date Colored"
+msgstr "Date (couleur)"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_date
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_date
+msgid "Date Value"
+msgstr "Valeur de date"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting_action__deadline
+msgid "Deadline"
+msgstr "Date limite"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Deadline:"
+msgstr "Date limite:"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Decimal"
+msgstr "Décimal"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__condition_field_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__condition_field_id
+msgid "Depends on"
+msgstr "Dépend de"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting__description
+msgid "Description"
+msgstr "Description"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_form
+msgid "Description..."
+msgstr "Description..."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Different from"
+msgstr "Différent de"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Display Color"
+msgstr "Couleur"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Display Name"
+msgstr "Nom d'affichage"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__recipient_ids
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_pv_assign
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_form
+msgid "Distribution list"
+msgstr "Liste de diffusion"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__distribution_sent
+msgid "Distribution sent"
+msgstr "Diffusion envoyée"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_meeting_action__status__done
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+msgid "Done"
+msgstr "Fait"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv.py:0
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv__state__canceled
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Canceled"
+msgstr "Annulée"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv.py:0
+msgid "PV refused"
+msgstr "PV refusé"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv.py:0
+msgid "The PV has been refused and moved to Canceled."
+msgstr "Le PV a été refusé et déplacé vers Annulée."
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_meeting_action__status__draft
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv__state__draft
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Draft"
+msgstr "Brouillon"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Dynamic Fields"
+msgstr "Champs dynamiques"
+
+#. module: pv_bundle
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_root
+msgid "Dynamic PV"
+msgstr "PV dynamique"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+#: code:addons/pv_bundle/models/pv_pv_champ_row_value.py:0
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_row_value_wizard_form
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_value_wizard_form
+msgid "Edit Value"
+msgstr "Modifier la valeur"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_assignment_recipient__email
+msgid "Email address"
+msgstr "Adresse email"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Equal to"
+msgstr "Égal à"
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_pv_champ__is_visible
+msgid ""
+"Evaluates conditional logic to determine if this field should be "
+"shown/validated."
+msgstr ""
+"Évalue la logique conditionnelle pour déterminer si ce champ doit être "
+"affiché/validé."
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Expiring within 30 days"
+msgstr "Expirant dans 30 jours"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_assignment_recipient__recipient_type__external
+msgid "External"
+msgstr "Externe"
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_assignment_recipient__email
+msgid "External email address for recipients not in Odoo."
+msgstr "Adresse email externe pour les destinataires hors Odoo."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__champ_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_selection_option__champ_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_complex_form
+msgid "Field"
+msgstr "Champ"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_form
+msgid "Field Definitions"
+msgstr "Définitions des champs"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__name
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__name
+msgid "Field Label"
+msgstr "Libellé du champ"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__type_champ
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__type_champ
+msgid "Field Type"
+msgstr "Type de champ"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_pv_champ
+msgid "Field of a PV Instance"
+msgstr "Champ d'une instance PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_modele_champ
+msgid "Field of a PV Template"
+msgstr "Champ d'un modèle PV"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele__champ_ids
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__champ_ids
+msgid "Fields"
+msgstr "Champs"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_step__is_final_step
+msgid "Final step"
+msgstr "Étape finale"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_float
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_float
+msgid "Float Value"
+msgstr "Valeur flottante"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Followers (Partners)"
+msgstr "Abonnés (partenaires)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icône Font Awesome, par exemple fa-tasks"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__frequency
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Frequency"
+msgstr "Fréquence"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Friday"
+msgstr "Vendredi"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Greater than"
+msgstr "Plus grand que"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Has Message"
+msgstr "A un message"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Hello %s,"
+msgstr "Bonjour %s,"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Hello,"
+msgstr "Bonjour,"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_validation_step__validator_type__manager
+msgid "Hierarchical manager of creator"
+msgstr "Responsable hiérarchique du créateur"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "ID"
+msgstr "ID"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Icon"
+msgstr "Icône"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Icon to indicate an exception activity."
+msgstr "Icône pour indiquer une activité d'exception."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "If checked, new messages require your attention."
+msgstr ""
+"Si cette case est cochée, les nouveaux messages nécessitent votre attention."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "If checked, some messages have a delivery error."
+msgstr "Si coché, certains messages ont une erreur de livraison."
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_modele_champ__assignment_only
+msgid "If checked, this field is only used by project assignments (internal)."
+msgstr ""
+"S'il est coché, ce champ n'est utilisé que par les affectations de projet "
+"(internes)."
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_modele__validation_workflow_id
+msgid ""
+"If set, PVs generated from this template will follow this validation "
+"workflow."
+msgstr ""
+"Si défini, les PV générés à partir de ce modèle suivront ce workflow de "
+"validation."
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_project_pv_assignment__until_date
+msgid ""
+"If set, no new PV will be generated on or after this date. The assignment "
+"will be deactivated automatically."
+msgstr ""
+"Si défini, aucun nouveau PV ne sera généré à partir de cette date. "
+"L'affectation sera désactivée automatiquement."
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_meeting_action__status__in_progress
+msgid "In Progress"
+msgstr "En cours"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv__state__in_validation
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "In validation"
+msgstr "En cours de validation"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Inactive"
+msgstr "Inactif"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_modele.py:0
+msgid "Inactive templates are read-only. Reactivate the template to edit it."
+msgstr ""
+"Les modèles inactifs sont en lecture seule. Réactivez le modèle pour le "
+"modifier."
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_tree
+msgid "Instances PV"
+msgstr "Instances PV"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Integer"
+msgstr "Entier"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_integer
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_integer
+msgid "Integer Value"
+msgstr "Valeur entière"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_assignment_recipient__recipient_type__internal
+msgid "Internal"
+msgstr "Interne"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__interval
+msgid "Interval"
+msgstr "Intervalle"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Intitulé"
+msgstr "Intitulé"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Is Follower"
+msgstr "Est un suiveur"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__is_visible
+msgid "Is Visible"
+msgstr "Est visible"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Kind regards,"
+msgstr "Cordialement,"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Kind regards."
+msgstr "Cordialement."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_selection_option__name
+msgid "Label"
+msgstr "Étiquette"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Language code (example: fr_FR)"
+msgstr "Code de langue (exemple : fr_FR)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__last_reminder_date
+msgid "Last reminder sent"
+msgstr "Dernier rappel envoyé"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Less than"
+msgstr "Moins que"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Lignes"
+msgstr "Lignes"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Main Attachment"
+msgstr "Pièce jointe principale"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_complex_form
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Manage Rows"
+msgstr "Gérer les lignes"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+msgid "Manage Rows: %s"
+msgstr "Gérer les lignes : %s"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting_action__meeting_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_form
+msgid "Meeting"
+msgstr "Réunion"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_project_meeting_action
+msgid "Meeting Action"
+msgstr "Action de réunion"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_project_meeting_action
+#: model:ir.ui.menu,name:pv_bundle.menu_project_meeting_action
+msgid "Meeting Actions"
+msgstr "Actions de réunion"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting__meeting_date
+msgid "Meeting Date"
+msgstr "Date de la réunion"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Meeting address"
+msgstr "Adresse de la réunion"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/project_meeting.py:0
+msgid "Meeting assignment - %s"
+msgstr "Affectation de réunion - %s"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Meeting count"
+msgstr "Nombre de réunions"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_form
+msgid "Meeting name"
+msgstr "Nom de la réunion"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_project_meeting
+#: model:ir.ui.menu,name:pv_bundle.menu_project_meeting
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_meeting
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_tree
+msgid "Meetings"
+msgstr "Réunions"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Message Delivery error"
+msgstr "Erreur de livraison du message"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Messages"
+msgstr "Messages"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Monday"
+msgstr "Lundi"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_pv_assignment__frequency__monthly
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Monthly"
+msgstr "Mensuel"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "My Activity Deadline"
+msgstr "Date limite de mon activité"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting__name
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting_action__name
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__name
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele__name
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__name
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_report_type__name
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_tree
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_report_type_form
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_report_type_tree
+msgid "Name"
+msgstr "Nom"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__name_cell_html
+msgid "Name Colored"
+msgstr "Nom (couleur)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "New PV to fill: %s"
+msgstr "Nouveau PV à remplir : %s"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Next Activity Calendar Event"
+msgstr "Prochain événement du calendrier d'activités"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Next Activity Deadline"
+msgstr "Date limite de la prochaine activité"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Next Activity Summary"
+msgstr "Résumé de l'activité suivante"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Next Activity Type"
+msgstr "Type d'activité suivant"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__next_run
+msgid "Next Reminder On"
+msgstr "Prochain rappel activé"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__next_steps
+msgid "Next Steps"
+msgstr "Prochaines étapes"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+#: code:addons/pv_bundle/models/pv_pv_champ_row_value.py:0
+msgid "No"
+msgstr "Non"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "No PV schedules found."
+msgstr "Aucun programme PV trouvé."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "No rows"
+msgstr "Aucune ligne"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__notification_sent
+msgid "Notification sent"
+msgstr "Notification envoyée"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Number of errors"
+msgstr "Nombre d'erreurs"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Number of messages requiring action"
+msgstr "Nombre de messages nécessitant une action"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec erreur de livraison"
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_project_pv_assignment__interval
+msgid "Number of periods between reminders (e.g., every 2 weeks)"
+msgstr ""
+"Nombre de périodes entre les rappels (par exemple, toutes les 2 semaines)"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_pv_assignment__frequency__once
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Once"
+msgstr "Une fois"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Only filled when the validator type is 'Other user'."
+msgstr ""
+"Renseigné uniquement lorsque le type de validateur est 'Autre utilisateur'."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__condition_operator
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__condition_operator
+msgid "Operator"
+msgstr "Opérateur"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__option_ids
+msgid "Options"
+msgstr "Possibilités"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_validation_step__validator_type__other
+msgid "Other user"
+msgstr "Autre utilisateur"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+msgid "Overdue"
+msgstr "En retard"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__pv_id
+msgid "PV"
+msgstr "PV"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv.py:0
+msgid "PV - %(template)s - %(date)s"
+msgstr "PV - %(template)s - %(date)s"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "PV Assignment Count"
+msgstr "Nombre d'affectations PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_assignment_recipient
+msgid "PV Assignment Distribution List Recipient"
+msgstr "Destinataire de la liste de diffusion PV"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "PV Assignments"
+msgstr "Affectations PV"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__pv_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "PV Instance"
+msgstr "Instance PV"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_pv_pv
+#: model:ir.model,name:pv_bundle.model_pv_pv
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_pv
+msgid "PV Instances"
+msgstr "Instances PV"
+
+#. module: pv_bundle
+#: model:ir.cron,cron_name:pv_bundle.ir_cron_pv_project_assignments
+msgid "PV Project Assignments Reminder"
+msgstr "Rappel des affectations de projets PV"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "PV Report Type"
+msgstr "Type de rapport PV"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "PV Report Types"
+msgstr "Types de rapport PV"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__assignment_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_form
+msgid "PV Schedule"
+msgstr "Planification PV"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_pv_assignment_all
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_schedules
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_pv_assign
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_kanban_inherit_pv_schedules
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_tree
+msgid "PV Schedules"
+msgstr "Planifications PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_modele
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__modele_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__modele_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_form
+msgid "PV Template"
+msgstr "Modèle PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_project_pv_assignment
+msgid "PV Template Assignment for Users within Projects"
+msgstr "Attribution de modèles PV pour les utilisateurs au sein des projets"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_pv_modele
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_modele
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_tree
+msgid "PV Templates"
+msgstr "Modèles PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_validation_step
+msgid "PV Validation Step"
+msgstr "Étape de validation PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_pv_validation_line
+msgid "PV Validation Step Instance"
+msgstr "Instance d'étape de validation PV"
+
+#. module: pv_bundle
+#: model:ir.cron,cron_name:pv_bundle.cron_pv_validation_reminder
+msgid "PV Validation Step Reminder"
+msgstr "Rappel d'étape de validation PV"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_validation_workflow
+msgid "PV Validation Workflow"
+msgstr "Workflow de validation PV"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_validation_step__validator_type__creator
+msgid "PV creator"
+msgstr "Créateur du PV"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "PV name (leave blank to auto-generate)"
+msgstr "Nom du PV (laisser vide pour générer automatiquement)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "PV report type"
+msgstr "Type de rapport PV"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "PV report type name must be unique."
+msgstr "Le nom du type de rapport PV doit être unique."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_subfield__champ_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row__champ_id
+msgid "Parent complex field"
+msgstr "Champ complexe parent"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__row_id
+msgid "Parent row"
+msgstr "Ligne parent"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Path to pv_bundle root"
+msgstr "Chemin vers la racine de pv_bundle"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv_validation_line__status__pending
+msgid "Pending"
+msgstr "En attente"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_value_wizard_form
+msgid "Percentage"
+msgstr "Pourcentage"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_percentage
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_percentage
+msgid "Percentage Value"
+msgstr "Valeur en pourcentage"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_form
+msgid "Planned next steps..."
+msgstr "Prochaines étapes prévues..."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Please add at least one recipient in the distribution list."
+msgstr "Veuillez ajouter au moins un destinataire dans la liste de diffusion."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Please fill PV "
+msgstr "Veuillez remplir le PV "
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid ""
+"Please fill in all required fields before saving:\n"
+"- %s"
+msgstr ""
+"Veuillez remplir tous les champs requis avant d'enregistrer :\n"
+"- %s"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment_recipient.py:0
+msgid "Please provide an email address for external recipients."
+msgstr "Veuillez saisir une adresse email pour les destinataires externes."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Please select a PV report type before saving."
+msgstr "Veuillez sélectionner un type de rapport PV avant d'enregistrer."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/project_progress_report.py:0
+msgid "Please select a report type before saving."
+msgstr "Veuillez sélectionner un type de rapport avant d'enregistrer."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment_recipient.py:0
+msgid "Please select a user for internal recipients."
+msgstr "Veuillez sélectionner un utilisateur pour les destinataires internes."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Please select a validator user when type is 'Other user'."
+msgstr ""
+"Veuillez sélectionner un utilisateur validateur lorsque le type est 'Autre "
+"utilisateur'."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__progress_percent
+msgid "Progress (%)"
+msgstr "Progrès (%)"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_project_progress_report
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_form
+msgid "Progress Report"
+msgstr "Rapport d'avancement"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_project_progress_report
+#: model:ir.ui.menu,name:pv_bundle.menu_project_progress_report
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_tree
+msgid "Progress Reports"
+msgstr "Rapports d'avancement"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_graph
+msgid "Progress by project"
+msgstr "Avancement par projet"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting__project_id
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting_action__project_id
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__project_id
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__project_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__project_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_tree
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Project"
+msgstr "Projet"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__project_cell_html
+msgid "Project Colored"
+msgstr "Projet (couleur)"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_project_meeting
+msgid "Project Meeting"
+msgstr "Réunion de projet"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Rappel : Validation en attente – %(pv_name)s – Étape : %(step_name)s"
+msgstr "Rappel : Validation en attente – %(pv_name)s – Étape : %(step_name)s"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_assignment_recipient__display_name_recipient
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_pv_assign
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_form
+msgid "Recipient"
+msgstr "Destinataire"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__recipient_count
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_pv_assign
+msgid "Recipients"
+msgstr "Destinataires"
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_project_pv_assignment__recipient_ids
+msgid "Recipients who will receive the validated PV report by email."
+msgstr "Destinataires qui recevront le rapport PV validé par email."
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_form
+msgid "Refuse this step"
+msgstr "Refuser cette étape"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__report_date
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_tree
+msgid "Report Date"
+msgstr "Date du rapport"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_report_type
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_report_type_form
+msgid "Report Type"
+msgstr "Type de rapport"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Report Type Name"
+msgstr "Intitulé"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_pv_report_type
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_report_type
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_report_type_tree
+msgid "Report Types"
+msgstr "Types de rapport"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Report count"
+msgstr "Nombre de rapports"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_form
+msgid "Report title"
+msgstr "Titre du rapport"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__report_type_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele__report_type_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__report_type_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_progress_report_tree
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_search
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Report type"
+msgstr "Type de rapport"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele__report_type_color
+msgid "Report type color"
+msgstr "Couleur du type de rapport"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_report_type.py:0
+msgid "Report type must be unique."
+msgstr "Le type de rapport doit être unique."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Report types"
+msgstr "Types de rapport"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_progress
+msgid "Reports"
+msgstr "Rapports"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__required
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_subfield__required
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__required
+msgid "Required"
+msgstr "Requis"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Required when validator_type is 'Other user'."
+msgstr "Requis lorsque le type de validateur est 'Autre utilisateur'."
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_pv_validation_line__validator_user_id
+msgid "Resolved when the line is activated."
+msgstr "Résolu lorsque la ligne est activée."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__responsible_id
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Responsible User"
+msgstr "Utilisateur responsable"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Row Values"
+msgstr "Valeurs de ligne"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_pv_champ_row
+msgid "Row of a complex field"
+msgstr "Rangée d'un champ complexe"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__row_value_id
+msgid "Row value"
+msgstr "Valeur de ligne"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__row_ids
+msgid "Rows"
+msgstr "Lignes"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "SMS Delivery error"
+msgstr "Erreur de livraison SMS"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Saturday"
+msgstr "Samedi"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_row_value_wizard_form
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_edit_value_wizard_form
+msgid "Save"
+msgstr "Sauvegarder"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_form_inherit_pv_assign
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_form
+msgid "Schedule"
+msgstr "Calendrier"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Search PV"
+msgstr "Rechercher un PV"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_search
+msgid "Search PV Templates"
+msgstr "Rechercher des modèles PV"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_validation_workflow_search
+msgid "Search Validation Workflows"
+msgstr "Rechercher des workflows de validation"
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_assignment_recipient__user_id
+msgid "Select an internal Odoo user."
+msgstr "Sélectionner un utilisateur Odoo interne."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_selection
+msgid "Selection"
+msgstr "Sélection"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_selection
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__valeur_selection
+msgid "Selection Value"
+msgstr "Valeur de sélection"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_modele_selection_option
+msgid "Selection option for template field"
+msgstr "Option de sélection pour le champ modèle"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__once_date
+msgid "Send On"
+msgstr "Envoyer"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__sequence
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_selection_option__sequence
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_subfield__sequence
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__sequence
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row__sequence
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__sequence
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_step__sequence
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv_validation_line__status__skipped
+msgid "Skipped"
+msgstr "Ignoré"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__state
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "State"
+msgstr "État"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_meeting_action__status
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__status
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_project_meeting_action_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Statut basé sur les activités\n"
+"En retard : la date d'échéance est déjà dépassée\n"
+"Aujourd'hui : la date d'activité est aujourd'hui\n"
+"Planifié : activités futures."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__step_id
+msgid "Step"
+msgstr "Étape"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__name
+msgid "Step title"
+msgstr "Intitulé de l'étape"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_workflow__step_count
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_validation_workflow_tree
+msgid "Steps"
+msgstr "Étapes"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__subfield_name
+msgid "Sub-field"
+msgstr "Sous-champ"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_subfield__name
+msgid "Sub-field Label"
+msgstr "Libellé du sous-champ"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_subfield__type_champ
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__type_champ
+msgid "Sub-field Type"
+msgstr "Type de sous-champ"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_modele_subfield
+msgid "Sub-field structure for complex types"
+msgstr "Structure de sous-champs pour les types complexes"
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_pv_champ_row_value
+msgid "Sub-field value in a row"
+msgstr "Valeur du sous-champ dans une ligne"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_champ__subfield_ids
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_form
+msgid "Sub-fields"
+msgstr "Sous-champs"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Sunday"
+msgstr "Dimanche"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Target language code (example: fr_FR)"
+msgstr "Code de langue cible (exemple : fr_FR)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__modele_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Template"
+msgstr "Modèle"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__modele_champ_id
+msgid "Template Field"
+msgstr "Champ du modèle"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_form
+msgid "Template name..."
+msgstr "Nom du modèle..."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__subfield_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_row_form
+msgid "Template sub-field"
+msgstr "Sous-champ du modèle"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Text"
+msgstr "Texte"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "The 'Active until' date must be today or in the future."
+msgstr "La date 'Actif jusqu'au' doit être aujourd'hui ou dans le futur."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+msgid "The carry-over target must belong to the same template."
+msgstr "La cible de report doit appartenir au même modèle."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+msgid "The carry-over target must have the same field type."
+msgstr "La cible de report doit avoir le même type de champ."
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_project_pv_assignment__weekday
+msgid ""
+"The day on which reminders are sent (used for Weekly and Monthly "
+"frequencies)"
+msgstr ""
+"Le jour d'envoi des rappels (utilisé pour les fréquences hebdomadaires et "
+"mensuelles)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment_recipient.py:0
+msgid "The email address is not valid."
+msgstr "L'adresse email n'est pas valide."
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_project_pv_assignment__once_date
+msgid ""
+"The exact date on which the notification will be sent (used for Once "
+"frequency)"
+msgstr ""
+"La date exacte à laquelle la notification sera envoyée (utilisée pour la "
+"fréquence Once)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "The field '%s' is required and cannot be empty."
+msgstr "Le champ '%s' est requis et ne peut pas être vide."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "The following PV has been validated and is available for review:"
+msgstr "Le PV suivant a été validé et est disponible pour consultation :"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid ""
+"The validated PV report will be automatically sent to these recipients by "
+"email."
+msgstr ""
+"Le rapport PV validé sera automatiquement envoyé à ces destinataires par "
+"email."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "This email is already in the distribution list."
+msgstr "Cette adresse email est déjà dans la liste de diffusion."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid ""
+"This schedule will stop generating PVs on or after the date above and will "
+"deactivate automatically."
+msgstr ""
+"Cette planification cessera de générer des PVs à partir de la date ci-dessus"
+" et sera désactivée automatiquement."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "This user is already in the distribution list."
+msgstr "Cet utilisateur est déjà dans la liste de diffusion."
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Thursday"
+msgstr "Jeudi"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_step__name
+msgid "Title"
+msgstr "Intitulé"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Translator target language (example: fr, ar, es)"
+msgstr "Langue cible du traducteur (exemple : fr, ar, es)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Tuesday"
+msgstr "Mardi"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_assignment_recipient__recipient_type
+msgid "Type"
+msgstr "Type"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_progress_report__report_type_cell_html
+msgid "Type Colored"
+msgstr "Type (couleur)"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Type of the exception activity on record."
+msgstr "Type d'activité exceptionnelle enregistrée."
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__user_id
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_assignment_recipient__user_id
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Valeur"
+msgstr "Valeur"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__pv_pv__state__validated
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_pv_search
+msgid "Validated"
+msgstr "Validé"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Validated PV - %s"
+msgstr "PV validé - %s"
+
+#. module: pv_bundle
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_validation_workflow_form
+msgid "Validation Workflow"
+msgstr "Workflow de validation"
+
+#. module: pv_bundle
+#: model:ir.actions.act_window,name:pv_bundle.action_pv_validation_workflow
+#: model:ir.ui.menu,name:pv_bundle.menu_pv_validation_workflow
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_validation_workflow_tree
+msgid "Validation Workflows"
+msgstr "Workflows de validation"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_validation_line__activity_id
+msgid "Validation activity"
+msgstr "Activité de validation"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Validation requise – %(pv_name)s – Étape : %(step_name)s"
+msgstr "Validation requise – %(pv_name)s – Étape : %(step_name)s"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv__validation_line_ids
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_workflow__step_ids
+msgid "Validation steps"
+msgstr "Étapes de validation"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele__validation_workflow_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_form
+msgid "Validation workflow"
+msgstr "Workflow de validation"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_step__validator_type
+msgid "Validator"
+msgstr "Validateur"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_step__validator_user_id
+msgid "Validator user"
+msgstr "Utilisateur validateur"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ_row_value.py:0
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__value_boolean
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__value_char
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__value_date
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__value_float
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__value_integer
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_row_value_wizard__value_percentage
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_boolean
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_char
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_date
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_float
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_integer
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_edit_value_wizard__value_percentage
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_modele_selection_option__value
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ__valeur_display
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row_value__value_input
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_row_form
+msgid "Value"
+msgstr "Valeur"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row__value_ids
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_champ_complex_form
+msgid "Values"
+msgstr "Valeurs"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_pv_champ_row__values_display
+msgid "Values Summary"
+msgstr "Résumé des valeurs"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_assignment.py:0
+msgid "Visible fields:"
+msgstr "Champs visibles :"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Website Messages"
+msgstr "Messages du site Web"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Website communication history"
+msgstr "Historique des communications du site Web"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "Wednesday"
+msgstr "Mercredi"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_project_pv_assignment__weekday
+msgid "Weekday"
+msgstr "Jour de la semaine"
+
+#. module: pv_bundle
+#: model:ir.model.fields.selection,name:pv_bundle.selection__project_pv_assignment__frequency__weekly
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_assignment_search
+msgid "Weekly"
+msgstr "Hebdomadaire"
+
+#. module: pv_bundle
+#: model:ir.model.fields,help:pv_bundle.field_pv_validation_step__is_final_step
+msgid "When approved, the PV moves to Validated state."
+msgstr "Une fois approuvée, le PV passe à l'état Validé."
+
+#. module: pv_bundle
+#: model:ir.model,name:pv_bundle.model_pv_edit_value_wizard
+msgid "Wizard to edit a PV field value"
+msgstr "Assistant pour modifier une valeur de champ PV"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_step__workflow_id
+#: model_terms:ir.ui.view,arch_db:pv_bundle.view_pv_modele_search
+msgid "Workflow"
+msgstr "Workflow"
+
+#. module: pv_bundle
+#: model:ir.model.fields,field_description:pv_bundle.field_pv_validation_workflow__name
+msgid "Workflow name"
+msgstr "Nom du workflow"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/models/pv_pv_champ.py:0
+#: code:addons/pv_bundle/models/pv_pv_champ_row_value.py:0
+msgid "Yes"
+msgstr "Oui"
+
+#. module: pv_bundle
+#: code:addons/pv_bundle/__init__.py:0
+msgid "You are not the validator for the current step."
+msgstr "Vous n'êtes pas le validateur de l'étape courante."

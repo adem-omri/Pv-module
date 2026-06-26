@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_edit_value_wizard_form" model="ir.ui.view">
+        <field name="name">pv.edit.value.wizard.form</field>
+        <field name="model">pv.edit.value.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Edit Value">
+                <group>
+                    <field name="champ_id" invisible="1"/>
+                    <field name="type_champ" invisible="1"/>
+                    <field name="value_char" attrs="{'invisible': [('type_champ', '!=', 'char')]}"/>
+                    <field name="value_date" attrs="{'invisible': [('type_champ', '!=', 'date')]}"/>
+                    <field name="value_integer" attrs="{'invisible': [('type_champ', '!=', 'integer')]}"/>
+                    <field name="value_float" attrs="{'invisible': [('type_champ', '!=', 'float')]}"/>
+                    <field name="value_percentage" string="Percentage" attrs="{'invisible': [('type_champ', '!=', 'percentage')]}"/>
+                    <field name="value_boolean" attrs="{'invisible': [('type_champ', '!=', 'boolean')]}"/>
+                    <field name="value_selection" attrs="{'invisible': [('type_champ', '!=', 'selection')]}"/>
+                </group>
+                <footer>
+                    <button string="Save" name="action_save_value" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

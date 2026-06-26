@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- TREE VIEW: Report Type -->
+    <record id="view_pv_report_type_tree" model="ir.ui.view">
+        <field name="name">pv.report.type.tree</field>
+        <field name="model">pv.report.type</field>
+        <field name="arch" type="xml">
+            <tree string="Report Types">
+                <field name="name" string="Name"/>
+                <field name="color" string="Color" widget="color_picker"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW: Report Type -->
+    <record id="view_pv_report_type_form" model="ir.ui.view">
+        <field name="name">pv.report.type.form</field>
+        <field name="model">pv.report.type</field>
+        <field name="arch" type="xml">
+            <form string="Report Type">
+                <sheet>
+                    <group>
+                        <field name="name" string="Name"/>
+                        <field name="color" string="Color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION: Report Type -->
+    <record id="action_pv_report_type" model="ir.actions.act_window">
+        <field name="name">Report Types</field>
+        <field name="res_model">pv.report.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENU -->
+    <menuitem id="menu_pv_report_type"
+              name="Report Types"
+              parent="pv_bundle.menu_pv_configuration"
+              action="action_pv_report_type"
+              sequence="20"
+              groups="pv_bundle.group_pv_manager"/>
+
+</odoo>

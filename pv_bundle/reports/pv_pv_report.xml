@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_pv_pv" model="ir.actions.report">
+        <field name="name">PV</field>
+        <field name="model">pv.pv</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pv_bundle.report_pv_pv_document</field>
+        <field name="report_file">pv_bundle.report_pv_pv_document</field>
+        <field name="binding_model_id" ref="model_pv_pv"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'PV - %s' % (object.name)</field>
+    </record>
+
+    <template id="report_pv_pv_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <main>
+                    <div class="pv-report pv-page">
+                        <style>
+                            /* ── Base typography ── */
+                            body, .pv-report {
+                                font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+                                font-size: 13px;
+                                color: #1C2333;
+                                background: #fff;
+                                line-height: 1.45;
+                            }
+
+                            /* ── Page wrapper ── */
+                            .pv-page {
+                                padding: 32px 40px 40px 40px;
+                                max-width: 780px;
+                                margin: 0 auto;
+                            }
+
+                            /* ── Logo block ── */
+                            .pv-logo {
+                                margin-bottom: 10px;
+                            }
+                            .pv-logo img {
+                                height: 44px;
+                                width: auto;
+                            }
+
+
+                            /* ── Main title ── */
+                            .pv-title {
+                                font-size: 2.4em;
+                                font-weight: 800;
+                                color: #1C2333;
+                                margin: 8px 0 6px 0;
+                                line-height: 1.1;
+                            }
+
+                            /* ── Thick divider (dark charcoal, matching the PDF) ── */
+                            .pv-divider {
+                                border: none;
+                                border-top: 3px solid #2C3444;
+                                margin: 6px 0 12px 0;
+                            }
+
+                            /* ── Date / time / place meta line ── */
+                            .pv-meta {
+                                font-family: "Courier New", Courier, monospace;
+                                font-size: 0.92em;
+                                font-weight: 700;
+                                color: #3B7DE8;
+                                text-transform: uppercase;
+                                letter-spacing: 0.04em;
+                                margin-bottom: 18px;
+                            }
+
+                            /* ── Section headers (PARTICIPANTS, ORDRE DU JOUR …) ── */
+                            .pv-section-title {
+                                font-size: 1.12em;
+                                font-weight: 800;
+                                color: #1C2333;
+                                text-transform: uppercase;
+                                letter-spacing: 0.06em;
+                                margin-top: 22px;
+                                margin-bottom: 6px;
+                                padding: 0;
+                                border: none;
+                                background: none;
+                            }
+
+                            /* ── Simple (non-complex) field rows ── */
+                            .pv-field-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-bottom: 2px;
+                            }
+                            .pv-field-label {
+                                width: 28%;
+                                font-weight: 700;
+                                color: #1C2333;
+                                vertical-align: top;
+                                padding: 4px 8px 4px 0;
+                                border-bottom: 1px solid #D8E4F5;
+                                font-size: 0.95em;
+                            }
+                            .pv-field-value {
+                                color: #1C2333;
+                                font-size: 0.95em;
+                                vertical-align: top;
+                                padding: 4px 0 4px 8px;
+                                border-bottom: 1px solid #D8E4F5;
+                            }
+
+                            /* ── Complex (tabular) field tables ── */
+                            .pv-complex-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 4px;
+                                margin-bottom: 10px;
+                                font-size: 0.88em;
+                            }
+                            .pv-complex-table thead tr th {
+                                background: #3B7DE8;
+                                color: #fff;
+                                font-weight: 700;
+                                text-align: left;
+                                padding: 7px 11px;
+                                text-transform: uppercase;
+                                font-size: 0.87em;
+                                letter-spacing: 0.05em;
+                                border: 1px solid #2B62C8;
+                            }
+                            .pv-complex-table tbody tr:nth-child(odd) td {
+                                background: #fff;
+                            }
+                            .pv-complex-table tbody tr:nth-child(even) td {
+                                background: #EEF4FD;
+                            }
+                            .pv-complex-table tbody tr td {
+                                border: 1px solid #D8E4F5;
+                                padding: 6px 10px;
+                                vertical-align: top;
+                                font-size: 0.95em;
+                                color: #1C2333;
+                            }
+
+                            /* ── Numbered lists (multiline char/selection fields) ── */
+                            .pv-list {
+                                margin: 2px 0 0 0;
+                                padding-left: 22px;
+                                font-size: 0.95em;
+                                color: #1C2333;
+                                font-family: "Courier New", Courier, monospace;
+                            }
+                            .pv-list li {
+                                margin-bottom: 4px;
+                            }
+                        </style>
+
+                        <t t-set="meeting_time_field" t-value="doc.champ_ids.filtered(lambda c: c.is_visible and c.type_champ != 'complex' and ('heure' in (c.name or '').lower() or 'time' in (c.name or '').lower()))[:1]"/>
+                        <t t-set="meeting_place_field" t-value="doc.champ_ids.filtered(lambda c: c.is_visible and c.type_champ != 'complex' and ('adresse' in (c.name or '').lower() or 'address' in (c.name or '').lower()))[:1]"/>
+
+                        <t t-set="meeting_time" t-value="meeting_time_field and (meeting_time_field.valeur_display or '') or ''"/>
+                        <t t-set="meeting_place" t-value="meeting_place_field and (meeting_place_field.valeur_display or '') or ''"/>
+
+                        <!-- Logo: VegaNet embedded as base64 so wkhtmltopdf renders it without HTTP -->
+                        <div class="pv-logo">
+                            <img src="data:image/png;base64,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" alt="VegaNet"/>
+                        </div>
+
+                        <div class="pv-title"><t t-esc="doc.name or 'Meeting name'"/></div>
+                        <hr class="pv-divider"/>
+                        <div class="pv-meta">
+                            <t t-esc="doc.date or 'xx-xx-2023'"/>
+                            <t t-if="meeting_time">
+                                <span> / </span>
+                                <t t-esc="meeting_time"/>
+                            </t>
+                            <t t-if="meeting_place">
+                                <span> / [</span><t t-esc="meeting_place"/><span>]</span>
+                            </t>
+                        </div>
+
+                        <t t-foreach="doc.champ_ids.filtered(lambda c: c.is_visible)" t-as="champ">
+                            <div>
+                                <t t-if="champ.type_champ == 'complex'">
+                                    <div class="pv-section-title" t-esc="champ.name or ''"/>
+                                    <t t-set="complex_columns" t-value="(champ.modele_champ_id and champ.modele_champ_id.subfield_ids) or (champ.row_ids and champ.row_ids[0].value_ids.mapped('subfield_id')) or []"/>
+                                    <table class="pv-complex-table">
+                                        <thead>
+                                            <tr>
+                                                <t t-if="complex_columns">
+                                                    <t t-foreach="complex_columns" t-as="col">
+                                                        <th t-esc="col.name or ''"/>
+                                                    </t>
+                                                </t>
+                                                <t t-else="">
+                                                    <th>Value</th>
+                                                </t>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-if="champ.row_ids">
+                                                <t t-foreach="champ.row_ids" t-as="row">
+                                                    <tr>
+                                                        <t t-if="complex_columns">
+                                                            <t t-foreach="complex_columns" t-as="col">
+                                                                <t t-set="cell" t-value="row.value_ids.filtered(lambda v: v.subfield_id.id == col.id)[:1]"/>
+                                                                <td>
+                                                                    <t t-if="cell">
+                                                                        <t t-if="cell.type_champ == 'char'">
+                                                                            <span t-esc="cell.valeur_char or ''"/>
+                                                                        </t>
+                                                                        <t t-elif="cell.type_champ == 'integer'">
+                                                                            <span t-esc="cell.valeur_integer if cell.valeur_integer is not None else ''"/>
+                                                                        </t>
+                                                                        <t t-elif="cell.type_champ == 'float'">
+                                                                            <span t-esc="cell.valeur_float if cell.valeur_float is not None else ''"/>
+                                                                        </t>
+                                                                        <t t-elif="cell.type_champ == 'percentage'">
+                                                                            <t t-if="cell.valeur_percentage or cell.valeur_percentage == 0">
+                                                                                <span t-esc="cell.valeur_percentage"/>%
+                                                                            </t>
+                                                                        </t>
+                                                                        <t t-elif="cell.type_champ == 'boolean'">
+                                                                            <span t-esc="'Yes' if cell.valeur_boolean else 'No'"/>
+                                                                        </t>
+                                                                        <t t-elif="cell.type_champ == 'date'">
+                                                                            <span t-esc="cell.valeur_date or ''"/>
+                                                                        </t>
+                                                                        <t t-elif="cell.type_champ == 'selection'">
+                                                                            <span t-esc="cell.valeur_selection or ''"/>
+                                                                        </t>
+                                                                        <t t-else="">
+                                                                            <span t-esc="cell.value_input or ''"/>
+                                                                        </t>
+                                                                    </t>
+                                                                </td>
+                                                            </t>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <td t-esc="row.values_display or ''"/>
+                                                        </t>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <tr>
+                                                    <t t-if="complex_columns">
+                                                        <t t-foreach="complex_columns" t-as="col">
+                                                            <td>&#160;</td>
+                                                        </t>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <td>&#160;</td>
+                                                    </t>
+                                                </tr>
+                                                <tr>
+                                                    <t t-if="complex_columns">
+                                                        <t t-foreach="complex_columns" t-as="col">
+                                                            <td>&#160;</td>
+                                                        </t>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <td>&#160;</td>
+                                                    </t>
+                                                </tr>
+                                                <tr>
+                                                    <t t-if="complex_columns">
+                                                        <t t-foreach="complex_columns" t-as="col">
+                                                            <td>&#160;</td>
+                                                        </t>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <td>&#160;</td>
+                                                    </t>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+
+                                <t t-else="">
+                                    <table class="pv-field-table">
+                                        <tr>
+                                            <td class="pv-field-label">
+                                                <t t-esc="champ.name or ''"/>
+                                            </td>
+                                            <td class="pv-field-value">
+                                                <t t-if="champ.type_champ == 'char'">
+                                                    <t t-if="champ.valeur_char and '\n' in champ.valeur_char">
+                                                        <ol class="pv-list">
+                                                            <t t-foreach="champ.valeur_char.split('\n')" t-as="line"><li t-esc="line"/></t>
+                                                        </ol>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <p t-esc="champ.valeur_char or '.'"/>
+                                                    </t>
+                                                </t>
+                                                <t t-elif="champ.type_champ == 'selection'">
+                                                    <t t-if="champ.valeur_selection and '\n' in champ.valeur_selection">
+                                                        <ol class="pv-list">
+                                                            <t t-foreach="champ.valeur_selection.split('\n')" t-as="line"><li t-esc="line"/></t>
+                                                        </ol>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <p t-esc="champ.valeur_selection or '.'"/>
+                                                    </t>
+                                                </t>
+                                                <t t-elif="champ.type_champ == 'integer'">
+                                                    <p t-esc="champ.valeur_integer if champ.valeur_integer is not None else '.'"/>
+                                                </t>
+                                                <t t-elif="champ.type_champ == 'float'">
+                                                    <p t-esc="champ.valeur_float if champ.valeur_float is not None else '.'"/>
+                                                </t>
+                                                <t t-elif="champ.type_champ == 'percentage'">
+                                                    <t t-if="champ.valeur_percentage or champ.valeur_percentage == 0">
+                                                        <p><t t-esc="champ.valeur_percentage"/>%</p>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <p>.</p>
+                                                    </t>
+                                                </t>
+                                                <t t-elif="champ.type_champ == 'boolean'">
+                                                    <p t-esc="'Yes' if champ.valeur_boolean else 'No'"/>
+                                                </t>
+                                                <t t-elif="champ.type_champ == 'date'">
+                                                    <p t-esc="champ.valeur_date or '.'"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <p t-esc="champ.valeur_display or '.'"/>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </main>
+            </t>
+        </t>
+    </template>
+
+</odoo>

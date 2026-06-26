@@ -1,0 +1,31 @@
+{
+    'name': 'PV Bundle',
+    'version': '16.0.1.6.0',
+    'summary': 'Dynamic PVs, project meetings, progress reports, and scheduling',
+    'author': 'PV Dynamic',
+    'category': 'Project',
+    'depends': ['base', 'project', 'mail', 'hr'],
+    'data': [
+        'security/pv_security.xml',
+        'security/ir.model.access.csv',
+        'views/pv_modele_views.xml',
+        'views/pv_validation_workflow_views.xml',
+        'views/pv_report_type_views.xml',
+        'views/pv_pv_views.xml',
+        'views/pv_pv_complex_views.xml',
+        'wizards/edit_value_wizard_views.xml',
+        'wizards/edit_row_value_wizard_views.xml',
+        'reports/pv_pv_report.xml',
+        'views/project_views.xml',
+        'views/project_meeting_views.xml',
+        'views/project_progress_report_views.xml',
+        'data/cron.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'static/src/scss/pv_backend.scss',
+        ],
+    },
+    'installable': True,
+    'application': True,
+}
